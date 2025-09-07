@@ -1,0 +1,48 @@
+-- E-commerce Database Schema for MongoDB Atlas
+-- This script creates the necessary collections and indexes
+
+-- Users Collection
+-- {
+--   "_id": ObjectId,
+--   "email": String (unique),
+--   "password": String (hashed),
+--   "firstName": String,
+--   "lastName": String,
+--   "createdAt": Date,
+--   "updatedAt": Date
+-- }
+
+-- Products Collection
+-- {
+--   "_id": ObjectId,
+--   "name": String,
+--   "description": String,
+--   "price": Number,
+--   "category": String,
+--   "image": String,
+--   "stock": Number,
+--   "createdAt": Date,
+--   "updatedAt": Date
+-- }
+
+-- Cart Collection
+-- {
+--   "_id": ObjectId,
+--   "userId": ObjectId,
+--   "items": [
+--     {
+--       "productId": ObjectId,
+--       "quantity": Number,
+--       "price": Number
+--     }
+--   ],
+--   "createdAt": Date,
+--   "updatedAt": Date
+-- }
+
+-- Create indexes for better performance
+-- db.users.createIndex({ "email": 1 }, { unique: true })
+-- db.products.createIndex({ "category": 1 })
+-- db.products.createIndex({ "price": 1 })
+-- db.products.createIndex({ "name": "text", "description": "text" })
+-- db.cart.createIndex({ "userId": 1 })

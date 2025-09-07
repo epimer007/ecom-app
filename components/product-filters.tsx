@@ -13,7 +13,6 @@ interface Filters {
   category: string
   minPrice: string
   maxPrice: string
-  search: string
 }
 
 interface ProductFiltersProps {
@@ -73,19 +72,11 @@ export function ProductFilters({ filters, onFiltersChange }: ProductFiltersProps
     })
   }
 
-  const handleSearchChange = (search: string) => {
-    onFiltersChange({
-      ...filters,
-      search,
-    })
-  }
-
   const clearFilters = () => {
     onFiltersChange({
       category: "all",
       minPrice: "",
       maxPrice: "",
-      search: "",
     })
     setPriceRange([0, 1000])
     setTempPriceRange([0, 1000])
@@ -95,7 +86,6 @@ export function ProductFilters({ filters, onFiltersChange }: ProductFiltersProps
     let count = 0
     if (filters.category !== "all") count++
     if (filters.minPrice || filters.maxPrice) count++
-    if (filters.search) count++
     return count
   }
 
@@ -122,18 +112,6 @@ export function ProductFilters({ filters, onFiltersChange }: ProductFiltersProps
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Search Filter */}
-        <div className="space-y-2">
-          <Label htmlFor="search">Search Products</Label>
-          <Input
-            id="search"
-            type="search"
-            placeholder="Search by name or description..."
-            value={filters.search}
-            onChange={(e) => handleSearchChange(e.target.value)}
-          />
-        </div>
-
         {/* Category Filter */}
         <div className="space-y-2">
           <Label>Category</Label>
@@ -249,14 +227,6 @@ export function ProductFilters({ filters, onFiltersChange }: ProductFiltersProps
                       })
                     }
                   >
-                    <X className="h-3 w-3" />
-                  </Button>
-                </Badge>
-              )}
-              {filters.search && (
-                <Badge variant="outline" className="text-xs">
-                  Search: "{filters.search}"
-                  <Button variant="ghost" size="sm" className="h-auto p-0 ml-1" onClick={() => handleSearchChange("")}>
                     <X className="h-3 w-3" />
                   </Button>
                 </Badge>

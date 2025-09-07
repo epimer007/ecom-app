@@ -1,6 +1,9 @@
 // Sample products data for MongoDB Atlas
 // This script seeds the database with sample e-commerce products
 
+const { MongoClient } = require("mongodb");
+
+
 const sampleProducts = [
   {
     name: "Wireless Bluetooth Headphones",
@@ -87,5 +90,39 @@ const sampleProducts = [
 // MongoDB insertion command:
 // db.products.insertMany(sampleProducts);
 
-console.log("Sample products data ready for insertion:")
-console.log(JSON.stringify(sampleProducts, null, 2))
+async function seedProducts() {
+  const client = new MongoClient('mongodb+srv://ganeshrs1811:ZZ3Em3txcHbrmGg5@demo.esmjcek.mongodb.net/?retryWrites=true&w=majority')
+
+  try {
+    await client.connect()
+    console.log("Connected to MongoDB")
+
+    const db = client.db("ecommerce")
+    const productsCollection = db.collection("products")
+
+    // Check if products already exist
+    const existingCount = await productsCollection.countDocuments()
+    if (existingCount > 0) {
+      console.log(`Database already has ${existingCount} products. Skipping seed.`)
+      return
+    }
+
+    // Insert sample products
+    const result = await productsCollection.insertMany(sampleProducts)
+    console.log(`Successfully inserted ${result.insertedCount} products`)
+
+    // Create indexes for better performance
+    await productsCollection.createIndex({ name: "text", description: "text" })
+    await productsCollection.createIndex({ category: 1 })
+    await productsCollection.createIndex({ price: 1 })
+    console.log("Created search and filter indexes")
+  } catch (error) {
+    console.error("Error seeding products:", error)
+  } finally {
+    await client.close()
+    console.log("Database connection closed")
+  }
+}
+
+// Run the seed function
+seedProducts()

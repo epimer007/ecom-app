@@ -4,40 +4,40 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Updated color tokens to match e-commerce design brief */
-  --background: oklch(1 0 0); /* #ffffff - Main background */
-  --foreground: oklch(0.556 0.014 258.338); /* #475569 - Primary text */
-  --card: oklch(0.984 0.013 180.695); /* #ecfeff - Product cards background */
-  --card-foreground: oklch(0.478 0.015 256.847); /* #374151 - Text on cards */
-  --popover: oklch(1 0 0); /* #ffffff - Popover background */
-  --popover-foreground: oklch(0.556 0.014 258.338); /* #475569 - Popover text */
-  --primary: oklch(0.369 0.099 200.975); /* #164e63 - Call-to-action buttons */
-  --primary-foreground: oklch(1 0 0); /* #ffffff - Text on primary buttons */
-  --secondary: oklch(0.748 0.17 120.557); /* #84cc16 - Accent buttons */
-  --secondary-foreground: oklch(1 0 0); /* #ffffff - Text on secondary buttons */
-  --muted: oklch(0.984 0.008 142.499); /* #f0fdf4 - Muted sections */
-  --muted-foreground: oklch(0.478 0.015 256.847); /* #374151 - Muted text */
-  --accent: oklch(0.748 0.17 120.557); /* #84cc16 - Highlights and important actions */
-  --accent-foreground: oklch(1 0 0); /* #ffffff - Text on accent elements */
-  --destructive: oklch(0.577 0.245 27.325); /* #dc2626 - Error/delete actions */
-  --destructive-foreground: oklch(1 0 0); /* #ffffff - Text on destructive actions */
-  --border: oklch(0.922 0.013 252.37); /* #e2e8f0 - Border color */
-  --input: oklch(1 0 0); /* #ffffff - Input background */
-  --ring: oklch(0.369 0.099 200.975 / 0.5); /* Primary color with opacity for focus */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.5rem; /* Corner rounding for buttons and cards */
-  --sidebar: oklch(1 0 0); /* #ffffff - Sidebar background */
-  --sidebar-foreground: oklch(0.556 0.014 258.338); /* #475569 - Sidebar text */
-  --sidebar-primary: oklch(0.369 0.099 200.975); /* #164e63 - Primary sidebar accent */
-  --sidebar-primary-foreground: oklch(1 0 0); /* #ffffff - Primary sidebar text */
-  --sidebar-accent: oklch(0.748 0.17 120.557); /* #84cc16 - Sidebar accent */
-  --sidebar-accent-foreground: oklch(1 0 0); /* #ffffff - Sidebar accent text */
-  --sidebar-border: oklch(0.922 0.013 252.37); /* #e2e8f0 - Sidebar border */
-  --sidebar-ring: oklch(0.369 0.099 200.975 / 0.5); /* Sidebar focus ring */
+  /* Updated color tokens to match emerald design brief */
+  --background: #ffffff; /* Main background color */
+  --foreground: #475569; /* Primary text color */
+  --card: #f1f5f9; /* Card background color */
+  --card-foreground: #374151; /* Card text color */
+  --popover: #ffffff; /* Popover background color */
+  --popover-foreground: #374151; /* Popover text color */
+  --primary: #059669; /* Primary actions and highlights */
+  --primary-foreground: #ffffff; /* Text on primary background */
+  --secondary: #10b981; /* Secondary actions */
+  --secondary-foreground: #ffffff; /* Text on secondary background */
+  --muted: #f1f5f9; /* Muted backgrounds */
+  --muted-foreground: #374151; /* Text on muted backgrounds */
+  --accent: #10b981; /* Accent elements */
+  --accent-foreground: #ffffff; /* Text on accent backgrounds */
+  --destructive: #dc2626; /* Destructive actions */
+  --destructive-foreground: #ffffff; /* Text on destructive backgrounds */
+  --border: #e5e7eb; /* General borders */
+  --input: #f1f5f9; /* Input fields */
+  --ring: rgba(5, 150, 105, 0.5); /* Focus ring */
+  --chart-1: #e5f3e0;
+  --chart-2: #cce7d5;
+  --chart-3: #b2d6c9;
+  --chart-4: #99c6b9;
+  --chart-5: #7fb5a6;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #374151;
+  --sidebar-primary: #f1f5f9;
+  --sidebar-primary-foreground: #374151;
+  --sidebar-accent: #10b981;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: rgba(5, 150, 105, 0.5);
 }
 
 .dark {
@@ -121,6 +121,38 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Added professional typography and spacing utilities */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold text-balance;
+  }
+
+  p {
+    @apply text-pretty leading-relaxed;
+  }
+
+  /* Custom scrollbar for better mobile experience */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
   }
 }

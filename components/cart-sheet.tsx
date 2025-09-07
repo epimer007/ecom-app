@@ -26,8 +26,8 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
     return (
       <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent className="w-full sm:max-w-lg">
-          <SheetHeader>
-            <SheetTitle>Shopping Cart</SheetTitle>
+          <SheetHeader className="pt-6">
+            <SheetTitle className="text-xl font-semibold">Shopping Cart</SheetTitle>
           </SheetHeader>
           <div className="flex flex-col items-center justify-center h-full space-y-4">
             <ShoppingBag className="h-16 w-16 text-muted-foreground" />
@@ -45,59 +45,79 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="w-full sm:max-w-lg flex flex-col">
-        <SheetHeader>
-          <SheetTitle className="flex items-center justify-between">
-            Shopping Cart
-            <Badge variant="secondary">{cart.totalItems} items</Badge>
-          </SheetTitle>
+        {/* Header with padding top */}
+        <SheetHeader className="pt-6">
+          <SheetTitle className="text-xl font-semibold">Shopping Cart</SheetTitle>
+
+          {/* Badge below title, left-aligned */}
+          <div className="mt-2 flex justify-start">
+            <Badge variant="secondary" className="px-3 py-1 text-sm">
+              {cart.totalItems} items
+            </Badge>
+          </div>
         </SheetHeader>
 
         <div className="flex-1 overflow-y-auto py-4">
           <div className="space-y-4">
             {cart.items.map((item) => (
-              <div key={item.productId} className="flex items-center space-x-4 p-4 border rounded-lg">
-                <div className="relative h-16 w-16 flex-shrink-0">
-                  <Image
-                    src={item.product?.image || "/placeholder.svg?height=64&width=64"}
-                    alt={item.product?.name || "Product"}
-                    fill
-                    className="object-cover rounded-md"
-                  />
+              <div
+                key={item.productId}
+                className="flex items-start justify-between p-4 border rounded-lg gap-4"
+              >
+                {/* Left side: product image + details */}
+                <div className="flex items-center gap-4 flex-1 min-w-0">
+                  <div className="relative h-16 w-16 flex-shrink-0">
+                    <Image
+                      src={item.product?.image || "/placeholder.svg?height=64&width=64"}
+                      alt={item.product?.name || "Product"}
+                      fill
+                      className="object-cover rounded-md"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="font-medium text-sm truncate">
+                      {item.product?.name || "Unknown Product"}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      ${item.product?.price?.toFixed(2) || "0.00"}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-medium text-sm truncate">{item.product?.name || "Unknown Product"}</h4>
-                  <p className="text-sm text-muted-foreground">${item.product?.price?.toFixed(2) || "0.00"}</p>
-                </div>
+                {/* Right side: quantity controls on top, trash below */}
+                <div className="flex flex-col items-center gap-2">
+                  {/* Quantity row */}
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8"
+                      onClick={() => handleQuantityChange(item.productId, item.quantity - 1)}
+                      disabled={loading}
+                    >
+                      <Minus className="h-3 w-3" />
+                    </Button>
+                    <span className="w-8 text-center text-sm">{item.quantity}</span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      className="h-8 w-8"
+                      onClick={() => handleQuantityChange(item.productId, item.quantity + 1)}
+                      disabled={loading}
+                    >
+                      <Plus className="h-3 w-3" />
+                    </Button>
+                  </div>
 
-                <div className="flex items-center space-x-2">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-8 w-8 bg-transparent"
-                    onClick={() => handleQuantityChange(item.productId, item.quantity - 1)}
-                    disabled={loading}
-                  >
-                    <Minus className="h-3 w-3" />
-                  </Button>
-                  <span className="w-8 text-center text-sm">{item.quantity}</span>
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-8 w-8 bg-transparent"
-                    onClick={() => handleQuantityChange(item.productId, item.quantity + 1)}
-                    disabled={loading}
-                  >
-                    <Plus className="h-3 w-3" />
-                  </Button>
+                  {/* Trash button */}
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-destructive hover:text-destructive"
+                    className="h-10 w-10 text-red-600 hover:bg-red-100"
                     onClick={() => removeFromCart(item.productId)}
                     disabled={loading}
                   >
-                    <Trash2 className="h-3 w-3" />
+                    <Trash2 className="h-5 w-5" />
                   </Button>
                 </div>
               </div>
@@ -115,7 +135,12 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
             <Button className="w-full" size="lg">
               Proceed to Checkout
             </Button>
-            <Button variant="outline" className="w-full bg-transparent" onClick={() => clearCart()} disabled={loading}>
+            <Button
+              variant="outline"
+              className="w-full bg-transparent"
+              onClick={() => clearCart()}
+              disabled={loading}
+            >
               Clear Cart
             </Button>
           </div>
